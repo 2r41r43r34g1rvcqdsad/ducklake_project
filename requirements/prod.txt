@@ -1,0 +1,13 @@
+-r base.txt
+
+# CLI Support
+click==8.1.7
+
+# Scheduling
+schedule==1.2.1
+
+# Dashboard / Visualization
+streamlit==1.35.0
+
+# Optional plotting
+matplotlib==3.8.4

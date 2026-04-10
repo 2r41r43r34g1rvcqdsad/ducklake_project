@@ -1,0 +1,12 @@
+2026-04-10 13:23:46,875 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 13:23:46,881 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_132346.parquet
+2026-04-10 13:23:46,882 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transform for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_132346.parquet
+2026-04-10 13:23:46,886 | INFO | src.transformation.bronze_to_silver | Transformation complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132346.parquet
+2026-04-10 13:23:46,887 | INFO | src.pipelines.product_pipeline | Load step complete. Final silver output: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132346.parquet
+2026-04-10 13:25:02,714 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 13:25:02,714 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 13:25:02,735 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_132502.parquet
+2026-04-10 13:25:02,737 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transform for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_132502.parquet
+2026-04-10 13:25:02,749 | INFO | src.transformation.bronze_to_silver | Transformation complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132502.parquet
+2026-04-10 13:25:02,750 | INFO | src.pipelines.product_pipeline | Load step complete. Final silver output: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132502.parquet
+2026-04-10 13:25:02,750 | INFO | __main__ | ProductPipeline completed successfully
