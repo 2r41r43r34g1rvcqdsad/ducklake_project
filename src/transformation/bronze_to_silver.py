@@ -1,38 +1,48 @@
-# Here we will be defining the transfomation logic to move data form bronze to silver layer. This will include cleaning, 
-# validation and strcturing of the data to make it ready for analysis and further processing.
+from datetime import datetime
+from pathlib import Path
 
-import duckdb 
-from src.config.config import BRONZE_DIR, SILVER_DIR # Import the paths for the bronze and silver layers from the configuration file
-from src.utils.logger import get_logger # Import the logger instance for logging massages 
+import duckdb
 
-logger  = get_logger() # Get the logger instance for logging massages, which will allow us to recod 
-# imortant events, errors, or information during the execution of our pipeline, which can be helpful for debugging and 
-# monitoring the pipeline's perrfrmance.
+from src.config.config import BRONZE_DIR, SILVER_DIR
+from src.utils.logger import get_logger
+
+logger = get_logger(__name__)
 
 
-class BronzeToSilverTransformer: 
-    def transform(self): # Method to transform data from bronze to silver layer
-        logger.info("Starting transformation form bonze to silver layer") # Log the start of the transformation process
-        con = duckdb.connect() # Connect to DuckDB, which is an in-process SQL OLAP database management system
-                               # that allows us to perform SQL queries on our data efficiently.   
-        
-        query = f"""
-            CREATE OR REPLACE TABLE products_silver AS
-             SELECT
-                id, 
-                name,
-                CAST(price AS DOUBLE) as price,
-                timestamp
-            FROM '{BRONZE_DIR}/*.parquet'
-                WHERE price > 0;
-                """ # Define a SQL query to read data from the bronze layer, perform cleaning and validation
-                   # (e.g., filtering out records with non-positive prices), and create a new table in the silver
-                   #  layer with the cleaned data   
-        con.execute(query)
-        con.execute(f"""
-                    COPY products_silver TO '{SILVER_DIR}/products_silver.parquet' (FORMAT 'parquet');
-                    """) # Execute a SQL query to copy the transformed data from the silver table to 
-                         # a Parquet file in the silver layer
-        
-        logger.info("Transformaion form bronze to silver layer completed and saved to silver layer") # Log the completion of 
-                                                                       # the transformation process and the location of the saved file
+class BronzeToSilverTransformer:
+    # This class handles Bronze -> Silver layer transformation.
+    # We use DuckDB SQL so data-cleaning logic is explicit and easy to extend.
+    def transform(self, input_path: str) -> str:
+        source = Path(input_path)
+        if not source.exists():
+            raise FileNotFoundError(f"Input file not found: {source}")
+
+        logger.info("Starting bronze->silver transformation for %s", source)
+        output_path = Path(SILVER_DIR) / f"products_silver_{datetime.now().strftime('%Y%m%d_%H%M%S')}.parquet"
+
+        # Escape single quotes so file paths stay safe inside SQL strings.
+        source_sql = str(source).replace("'", "''")
+        output_sql = str(output_path).replace("'", "''")
+
+        # Using in-process DuckDB engine for fast local transformations.
+        con = duckdb.connect()
+        try:
+            con.execute(
+                f"""
+                COPY (
+                    SELECT
+                        id,
+                        name,
+                        CAST(price AS DOUBLE) AS price,
+                        timestamp
+                    FROM read_parquet('{source_sql}')
+                    WHERE price > 0
+                ) TO '{output_sql}' (FORMAT 'parquet');
+                """
+            )
+        finally:
+            # Always close connection even if query fails.
+            con.close()
+
+        logger.info("Transformation complete and saved to %s", output_path)
+        return str(output_path)

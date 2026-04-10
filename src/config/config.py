@@ -1,12 +1,18 @@
-import os 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) # Get the parent directory of the current file's directory, which is the project
+import os
 
-# now we will defiine the path to the config file 
+# Base project directory (root path used to build all project-relative locations).
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DATA_DIR = os.path.join(BASE_DIR, "data") # Path to the data directory
-BRONZE_DIR = os.path.join(DATA_DIR, "bronze") # Path to the bronze layer
-SILVER_DIR = os.path.join(DATA_DIR, "silver") # path to the silver layer 
-GOLD_DIR = os.path.join(DATA_DIR, "gold") # paht to the gold layer 
+# Data-lake layer directories.
+DATA_DIR = os.path.join(BASE_DIR, "Data")
+BRONZE_DIR = os.path.join(DATA_DIR, "bronze")
+SILVER_DIR = os.path.join(DATA_DIR, "silver")
+GOLD_DIR = os.path.join(DATA_DIR, "gold")
 
-STATE_FILE = os.path.join(BASE_DIR, "state", "pipeline_state.json") # Path to the state file for tracking pipeline progress
-LOG_FILE = os.path.join(BASE_DIR, "logs", "pipeline.log") # Path to the log file for recording pipeline execution details
+# State/log files used by pipeline runtime.
+STATE_FILE = os.path.join(BASE_DIR, "state", "pipeline_state.json")
+LOG_FILE = os.path.join(BASE_DIR, "logs", "pipeline.log")
+
+# Ensure required directories exist at startup.
+for path in (DATA_DIR, BRONZE_DIR, SILVER_DIR, GOLD_DIR, os.path.dirname(LOG_FILE), os.path.dirname(STATE_FILE)):
+    os.makedirs(path, exist_ok=True)

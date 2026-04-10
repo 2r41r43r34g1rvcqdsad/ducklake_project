@@ -10,3 +10,68 @@
 2026-04-10 13:25:02,749 | INFO | src.transformation.bronze_to_silver | Transformation complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132502.parquet
 2026-04-10 13:25:02,750 | INFO | src.pipelines.product_pipeline | Load step complete. Final silver output: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_132502.parquet
 2026-04-10 13:25:02,750 | INFO | __main__ | ProductPipeline completed successfully
+2026-04-10 14:27:51,590 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:27:51,600 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:27:51,646 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 11, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 7, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 19, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 28, in extract
+    file_path = BRONZE_DIR / f"products_{datetime.now().strftime('%Y%m%d_%H%M%S')}.parquet"
+TypeError: unsupported operand type(s) for /: 'str' and 'str'
+2026-04-10 14:28:12,607 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:28:12,608 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:28:12,624 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_142812.parquet
+2026-04-10 14:28:12,624 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_142812.parquet
+2026-04-10 14:28:12,629 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 11, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 8, in run
+    self.transform()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 24, in transform
+    self._silver_path = self.transformer.transform(self._bronze_path)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/transformation/bronze_to_silver.py", line 23, in transform
+    con.execute(
+duckdb.duckdb.ParserException: Parser Error: syntax error at or near "?"
+2026-04-10 14:28:32,411 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:28:32,412 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:28:32,416 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_142832.parquet
+2026-04-10 14:28:32,417 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_142832.parquet
+2026-04-10 14:28:32,425 | INFO | src.transformation.bronze_to_silver | Transformation complete and saved to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_142832.parquet
+2026-04-10 14:28:32,425 | INFO | src.pipelines.product_pipeline | Load step complete. Final silver output: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_142832.parquet
+2026-04-10 14:28:32,425 | INFO | __main__ | ProductPipeline completed successfully
+2026-04-10 14:35:38,838 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:35:38,838 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 14:35:38,839 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:35:38,882 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_143538.parquet
+2026-04-10 14:35:38,883 | INFO | src.pipelines.product_pipeline | Step: transforming bronze data to silver
+2026-04-10 14:35:38,884 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_143538.parquet
+2026-04-10 14:35:38,906 | INFO | src.transformation.bronze_to_silver | Transformation complete and saved to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_143538.parquet
+2026-04-10 14:35:38,907 | INFO | src.pipelines.product_pipeline | Step: loading/finalizing pipeline output
+2026-04-10 14:35:38,907 | INFO | src.pipelines.product_pipeline | Final silver output file: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_143538.parquet
+2026-04-10 14:35:38,908 | INFO | __main__ | ProductPipeline completed successfully
+2026-04-10 14:38:08,253 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:38:08,253 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 14:38:08,254 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:38:08,277 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_143808.parquet
+2026-04-10 14:38:08,279 | INFO | src.pipelines.product_pipeline | Step: transforming bronze data to silver
+2026-04-10 14:38:08,279 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_143808.parquet
+2026-04-10 14:38:08,292 | INFO | src.transformation.bronze_to_silver | Transformation complete and saved to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_143808.parquet
+2026-04-10 14:38:08,292 | INFO | src.pipelines.product_pipeline | Step: loading/finalizing pipeline output
+2026-04-10 14:38:08,292 | INFO | src.pipelines.product_pipeline | Final silver output file: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_143808.parquet
+2026-04-10 14:38:08,293 | INFO | __main__ | ProductPipeline completed successfully
+2026-04-10 14:41:40,129 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 14:41:40,130 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 14:41:40,130 | INFO | src.ingestion.api_extractor | Starting data extraction from product API
+2026-04-10 14:41:40,147 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 20 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_144140.parquet
+2026-04-10 14:41:40,148 | INFO | src.pipelines.product_pipeline | Step: transforming bronze data to silver
+2026-04-10 14:41:40,148 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_144140.parquet
+2026-04-10 14:41:40,165 | INFO | src.transformation.bronze_to_silver | Transformation complete and saved to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_144140.parquet
+2026-04-10 14:41:40,165 | INFO | src.pipelines.product_pipeline | Step: loading/finalizing pipeline output
+2026-04-10 14:41:40,165 | INFO | src.pipelines.product_pipeline | Final silver output file: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_144140.parquet
+2026-04-10 14:41:40,165 | INFO | __main__ | ProductPipeline completed successfully

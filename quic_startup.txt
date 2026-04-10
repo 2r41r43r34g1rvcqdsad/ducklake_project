@@ -1,0 +1,16 @@
+# Quick startup commands for ducklake_project
+
+# 1) Go to project folder
+cd /Users/kapilmishra/Documents/PersonalLearning/ducklake_project
+
+# 2) Create virtual environment (first time only)
+python3 -m venv venv
+
+# 3) Activate virtual environment
+source venv/bin/activate
+
+# 4) Install dependencies
+pip install -r requirements.txt
+
+# 5) Run the pipeline
+python main.py

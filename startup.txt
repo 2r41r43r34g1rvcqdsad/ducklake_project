@@ -1,4 +1,17 @@
-# First intall all the reuirements 
-1. pip install -r requirements/dev.txt
-2. pip install -r requirements/prod.txt
-3. pip install -r requirements/base.txt
+# Quick startup + GitHub push commands
+
+# Go to project
+cd /Users/kapilmishra/Documents/PersonalLearning/ducklake_project
+
+# Setup and run project
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python main.py
+
+# Push everything to GitHub
+git add .
+git commit -m "Project update"
+git branch -M main
+git remote add origin <your-github-repo-url>
+git push -u origin main
