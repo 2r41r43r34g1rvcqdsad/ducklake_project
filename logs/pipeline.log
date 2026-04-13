@@ -75,3 +75,280 @@ duckdb.duckdb.ParserException: Parser Error: syntax error at or near "?"
 2026-04-10 14:41:40,165 | INFO | src.pipelines.product_pipeline | Step: loading/finalizing pipeline output
 2026-04-10 14:41:40,165 | INFO | src.pipelines.product_pipeline | Final silver output file: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_144140.parquet
 2026-04-10 14:41:40,165 | INFO | __main__ | ProductPipeline completed successfully
+2026-04-10 15:09:37,218 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:09:37,219 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:09:37,219 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://paste-your-product-api-url-here
+2026-04-10 15:09:37,219 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 26, in extract
+    raise ValueError(
+ValueError: Please set PRODUCT_API_URL in src/config/config.py or as env var PRODUCT_API_URL.
+2026-04-10 15:10:18,228 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:10:18,229 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:10:18,229 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:10:18,236 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 31, in extract
+    response = requests.get(PRODUCT_API_URL, timeout=PRODUCT_API_TIMEOUT_SECONDS)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-04-10 15:10:34,345 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:10:34,345 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:10:34,345 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:10:34,745 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 32, in extract
+    response.raise_for_status()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:13:29,954 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:13:29,954 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:13:29,954 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:13:30,772 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 32, in extract
+    response.raise_for_status()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWTh&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:14:13,369 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:14:13,369 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:14:13,369 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker
+2026-04-10 15:14:13,378 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 31, in extract
+    response = requests.get(PRODUCT_API_URL, timeout=PRODUCT_API_TIMEOUT_SECONDS)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-04-10 15:14:27,330 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:14:27,330 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:14:27,331 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker
+2026-04-10 15:14:28,113 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 32, in extract
+    response.raise_for_status()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker
+2026-04-10 15:15:08,791 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:15:08,792 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:15:08,792 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker
+2026-04-10 15:15:09,135 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 32, in extract
+    response.raise_for_status()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7=google_rank_tracking&q=rank+tracker
+2026-04-10 15:16:02,811 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:16:02,812 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:16:02,812 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:16:02,819 | ERROR | __main__ | ProductPipeline failed
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7&engine=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/main.py", line 13, in main
+    pipeline.run()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/core/pipeline.py", line 10, in run
+    self.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/pipelines/product_pipeline.py", line 26, in extract
+    self._bronze_path = self.extractor.extract()
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/src/ingestion/api_extractor.py", line 31, in extract
+    response = requests.get(PRODUCT_API_URL, timeout=PRODUCT_API_TIMEOUT_SECONDS)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/kapilmishra/Documents/PersonalLearning/ducklake_project/venv/lib/python3.9/site-packages/requests/adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.searchapi.io', port=443): Max retries exceeded with url: /api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7&engine=google_rank_tracking&q=rank+tracker (Caused by NameResolutionError("HTTPSConnection(host='www.searchapi.io', port=443): Failed to resolve 'www.searchapi.io' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-04-10 15:16:18,795 | INFO | __main__ | Starting ProductPipeline
+2026-04-10 15:16:18,796 | INFO | src.pipelines.product_pipeline | Step: extracting product data
+2026-04-10 15:16:18,796 | INFO | src.ingestion.api_extractor | Starting data extraction from product API: https://www.searchapi.io/api/v1/search?api_key=umAHQUswnZSxLbFdQWThWFA7&engine=google_rank_tracking&q=rank+tracker
+2026-04-10 15:16:21,403 | INFO | src.ingestion.api_extractor | Data extraction complete, wrote 1 rows to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_151621.parquet
+2026-04-10 15:16:21,405 | INFO | src.pipelines.product_pipeline | Step: transforming bronze data to silver
+2026-04-10 15:16:21,406 | INFO | src.transformation.bronze_to_silver | Starting bronze->silver transformation for /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/bronze/products_20260410_151621.parquet
+2026-04-10 15:16:21,426 | INFO | src.transformation.bronze_to_silver | Transformation complete and saved to /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_151621.parquet
+2026-04-10 15:16:21,427 | INFO | src.pipelines.product_pipeline | Step: loading/finalizing pipeline output
+2026-04-10 15:16:21,427 | INFO | src.pipelines.product_pipeline | Final silver output file: /Users/kapilmishra/Documents/PersonalLearning/ducklake_project/Data/silver/products_silver_20260410_151621.parquet
+2026-04-10 15:16:21,427 | INFO | __main__ | ProductPipeline completed successfully

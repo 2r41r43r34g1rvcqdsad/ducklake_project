@@ -1,17 +1,35 @@
-# Quick startup + GitHub push commands
+# First intall all the reuirements 
+1. pip install -r requirements/dev.txt
+2. pip install -r requirements/prod.txt
+3. pip install -r requirements/base.txt
 
-# Go to project
+
 cd /Users/kapilmishra/Documents/PersonalLearning/ducklake_project
-
-# Setup and run project
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python main.py
 
-# Push everything to GitHub
+cd /Users/kapilmishra/Documents/PersonalLearning/ducklake_project
 git add .
 git commit -m "Project update"
 git branch -M main
-git remote add origin <your-github-repo-url>
+git remote add origin https://github.com/2r41r43r34g1rvcqdsad/ducklake_project.git
 git push -u origin main
+
+
+
+
+source venv/bin/activate
+python - <<'PY'
+import polars as pl
+df = pl.read_parquet("Data/bronze/products_20260410_143808.parquet")
+print(df.head(10))
+print(df.schema)
+PY
+
+source venv/bin/activate
+python - <<'PY'
+import duckdb
+print(duckdb.sql("SELECT * FROM read_parquet('Data/bronze/*.parquet') LIMIT 20").df())
+PY
